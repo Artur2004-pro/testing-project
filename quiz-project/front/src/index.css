@@ -1,0 +1,460 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🎨 COSMIC DREAM - ENHANCED COLOR PALETTE */
+:root {
+  /* Cosmic Colors */
+  --cosmic-purple: #a855f7;
+  --cosmic-blue: #3b82f6;
+  --cosmic-cyan: #06b6d4;
+  --cosmic-teal: #14b8a6;
+  --cosmic-pink: #ec4899;
+  --cosmic-indigo: #6366f1;
+  
+  /* Neon Enhanced */
+  --neon-cyan: #00f5ff;
+  --neon-purple: #bf40bf;
+  --neon-pink: #ff006e;
+  --neon-green: #00ff87;
+  --neon-red: #ff3366;
+  --neon-blue: #4d4dff;
+  --neon-orange: #ff9500;
+  --neon-gold: #ffd700;
+  
+  /* Glass Colors */
+  --glass-white: rgba(255, 255, 255, 0.08);
+  --glass-white-hover: rgba(255, 255, 255, 0.15);
+  --glass-dark: rgba(0, 0, 0, 0.3);
+  
+  /* Background */
+  --bg-dark-1: #0a0e27;
+  --bg-dark-2: #1a1535;
+  --bg-dark-3: #2d1b69;
+  --bg-cosmic: #0f0a1e;
+  
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  
+  /* Status Colors */
+  --success: #00ff87;
+  --warning: #ff9500;
+  --danger: #ff3366;
+  --info: #00f5ff;
+  
+  /* Effects */
+  --border-radius: 24px;
+  --border-radius-sm: 16px;
+  --blur-amount: 24px;
+  --glow-sm: 0 0 10px;
+  --glow-md: 0 0 20px;
+  --glow-lg: 0 0 40px;
+  --glow-xl: 0 0 60px;
+  
+  /* Shadows */
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-cosmic: 0 20px 60px rgba(99, 102, 241, 0.3);
+  --shadow-glow-cyan: 0 0 30px rgba(0, 245, 255, 0.6);
+  --shadow-glow-purple: 0 0 30px rgba(168, 85, 247, 0.6);
+  --shadow-glow-pink: 0 0 30px rgba(255, 0, 110, 0.6);
+  --shadow-glow-green: 0 0 30px rgba(0, 255, 135, 0.6);
+  --shadow-glow-red: 0 0 30px rgba(255, 51, 102, 0.6);
+}
+
+/* 🌌 COSMIC ANIMATED BACKGROUND */
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0a0520;
+  background-image: 
+    radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at left, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+  min-height: 100vh;
+  color: var(--text-primary);
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 🌟 ANIMATED STARS */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent),
+    radial-gradient(1px 1px at 33% 80%, white, transparent),
+    radial-gradient(1px 1px at 15% 90%, white, transparent);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  animation: starsMove 60s linear infinite, starsTwinkle 3s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+@keyframes starsMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes starsTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* 🌈 AURORA EFFECT */
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(ellipse at 30% 40%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+  animation: aurora 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+@keyframes aurora {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate(30px, -30px) rotate(120deg);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translate(-30px, 30px) rotate(240deg);
+    opacity: 0.5;
+  }
+}
+
+/* 📦 MAIN CONTAINER */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 🎭 GLOBAL ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes spin {
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-20px) rotate(5deg); 
+  }
+}
+
+/* 💫 HOLOGRAPHIC ANIMATION */
+@keyframes holographic {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 🌊 WAVE EFFECT */
+@keyframes wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ✨ NEON PULSE */
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 7px rgba(0, 245, 255, 0.5),
+      0 0 14px rgba(168, 85, 247, 0.5),
+      0 0 21px rgba(236, 72, 153, 0.5);
+  }
+  50% {
+    text-shadow: 
+      0 0 14px rgba(0, 245, 255, 0.8),
+      0 0 28px rgba(168, 85, 247, 0.8),
+      0 0 42px rgba(236, 72, 153, 0.8);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* 🎨 UTILITY CLASSES */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* 📜 CUSTOM SCROLLBAR - COSMIC THEME */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 14, 39, 0.5);
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cosmic-purple), var(--cosmic-cyan));
+  border-radius: 10px;
+  border: 2px solid rgba(10, 14, 39, 0.5);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--cosmic-pink), var(--cosmic-purple));
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.8);
+}
+
+/* 🔤 TEXT SELECTION */
+::selection {
+  background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-cyan));
+  color: white;
+}
+
+::-moz-selection {
+  background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-cyan));
+  color: white;
+}
+
+/* 📱 RESPONSIVE UTILITIES */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 20px 15px;
+  }
+  
+  body {
+    font-size: 14px;
+  }
+}
+
+/* 🎯 FOCUS STATES - HOLOGRAPHIC */
+*:focus {
+  outline: 2px solid var(--cosmic-purple);
+  outline-offset: 3px;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 🌈 GRADIENT TEXT UTILITY - ENHANCED */
+.gradient-text {
+  background: linear-gradient(
+    135deg, 
+    var(--cosmic-cyan) 0%,
+    var(--cosmic-purple) 25%,
+    var(--cosmic-pink) 50%,
+    var(--cosmic-purple) 75%,
+    var(--cosmic-cyan) 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holographic 8s ease infinite, glow 3s ease-in-out infinite;
+}
+
+/* 💎 GLASS MORPHISM BASE - ENHANCED */
+.glass {
+  background: var(--glass-white);
+  backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.125);
+  box-shadow: 
+    var(--shadow-glass),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* 🌟 HOLOGRAPHIC BORDER UTILITY */
+.holographic-border {
+  position: relative;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.holographic-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    var(--cosmic-cyan),
+    var(--cosmic-purple),
+    var(--cosmic-pink),
+    var(--cosmic-cyan)
+  );
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: holographic 6s ease infinite;
+}
+
+/* ⚡ PERFORMANCE OPTIMIZATIONS */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 🔮 3D TRANSFORM SUPPORT */
+.transform-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* 💫 SHIMMER EFFECT */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
